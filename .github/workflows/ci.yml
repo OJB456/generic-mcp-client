@@ -1,0 +1,52 @@
+name: Java CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify and generate SBOM
+        run: ./mvnw --batch-mode --no-transfer-progress clean verify -Psbom
+      - name: Package distribution
+        run: ./mvnw --batch-mode --no-transfer-progress -Psbom -pl mcp-client-cli -am package
+      - name: Smoke test CLI
+        run: |
+          java -jar mcp-client-cli/target/generic-mcp-client-1.0.0-all.jar --help
+          java -jar mcp-client-cli/target/generic-mcp-client-1.0.0-all.jar --version
+          java -jar mcp-client-cli/target/generic-mcp-client-1.0.0-all.jar config validate --config config/mcp-client.example.yaml
+      - name: Upload test reports, SBOM and packaged JAR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maven-validation
+          path: |
+            **/target/surefire-reports/*.xml
+            **/target/site/jacoco/jacoco.xml
+            **/target/bom.json
+            mcp-client-cli/target/*-all.jar
+          if-no-files-found: warn
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high

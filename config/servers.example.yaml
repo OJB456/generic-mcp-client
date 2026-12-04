@@ -1,0 +1,23 @@
+servers:
+  - id: modern-enterprise
+    protocolProfile: MODERN_2026_07_28
+    requestTimeoutSeconds: 45
+    connectTimeoutSeconds: 5
+    transport:
+      type: STREAMABLE_HTTP
+      endpoint: https://mcp.example.invalid/mcp
+    headers:
+      Authorization: "Bearer ${ENV:MCP_ENTERPRISE_TOKEN}"
+
+  - id: trusted-local-legacy
+    protocolProfile: LEGACY_2025_11_25
+    requestTimeoutSeconds: 30
+    transport:
+      type: STDIO
+      command: /usr/bin/java
+      args:
+        - -jar
+        - C:/opt/mcp-servers/filesystem-server.jar
+      environment:
+        SERVICE_TOKEN: "${ENV:FILESYSTEM_MCP_TOKEN}"
+      trusted: true

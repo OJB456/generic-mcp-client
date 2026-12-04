@@ -1,0 +1,8 @@
+<configuration>
+  <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+    <target>System.err</target>
+    <encoder><pattern>%date{ISO8601} %-5level [%thread] %logger{36} %msg%n</pattern></encoder>
+  </appender>
+  <logger name="io.github.ojb456.mcp" level="INFO"/>
+  <root level="WARN"><appender-ref ref="STDERR"/></root>
+</configuration>

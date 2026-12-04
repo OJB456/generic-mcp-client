@@ -1,0 +1,11 @@
+# Local starter configuration. This example passes config validation but requires an
+# MCP server to be listening before a connection command can succeed.
+servers:
+  - id: local-example
+    protocolProfile: LEGACY_2025_11_25
+    requestTimeoutSeconds: 30
+    connectTimeoutSeconds: 5
+    transport:
+      type: STREAMABLE_HTTP
+      endpoint: http://127.0.0.1:8080/mcp
+    headers: {}

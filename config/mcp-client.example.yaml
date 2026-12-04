@@ -1,0 +1,9 @@
+servers:
+  - id: local-mcp
+    protocolProfile: LEGACY_2025_11_25
+    requestTimeoutSeconds: 30
+    connectTimeoutSeconds: 5
+    transport:
+      type: STREAMABLE_HTTP
+      endpoint: http://127.0.0.1:8080/mcp
+    headers: {}
