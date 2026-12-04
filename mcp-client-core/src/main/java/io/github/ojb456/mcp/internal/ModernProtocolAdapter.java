@@ -47,7 +47,7 @@ final class ModernProtocolAdapter implements ProtocolAdapter {
             this.client = McpClient.sync(transport)
                     .roundTimeout(server.requestTimeout())
                     .callTimeout(server.requestTimeout())
-                    .clientInfo(McpSchema.Implementation.builder("generic-mcp-client-java", "1.0.0").build())
+                    .clientInfo(McpSchema.Implementation.builder("generic-mcp-client", "1.0.0").build())
                     .progress(progress -> {
                         LOGGER.atDebug().addKeyValue("server_id", server.id()).log("MCP progress notification received");
                     })

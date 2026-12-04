@@ -52,7 +52,7 @@ final class LegacyProtocolAdapter implements ProtocolAdapter {
         this.transport = createTransport(server);
         try {
             this.client = McpClient.sync(transport)
-                    .clientInfo(new Implementation("generic-mcp-client-java", "1.0.0"))
+                    .clientInfo(new Implementation("generic-mcp-client", "1.0.0"))
                     .requestTimeout(server.requestTimeout())
                     .initializationTimeout(server.requestTimeout())
                     .progressConsumer(progress -> LOGGER.atDebug().addKeyValue("server_id", server.id())

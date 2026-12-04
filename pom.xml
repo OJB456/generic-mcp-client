@@ -4,12 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.ojb456</groupId>
-  <artifactId>generic-mcp-client-java</artifactId>
+  <artifactId>generic-mcp-client</artifactId>
   <version>1.0.0</version>
   <packaging>pom</packaging>
-  <name>Generic MCP Client — Java Enterprise Edition</name>
-  <description>Configuration-driven Java client for independent MCP servers.</description>
-  <url>https://github.com/OJB456/generic-mcp-client-java</url>
+  <name>Generic MCP Client</name>
+  <description>Java library and command-line client for independent MCP servers.</description>
+  <url>https://github.com/OJB456/generic-mcp-client</url>
   <modules>
     <module>mcp-client-core</module>
     <module>mcp-client-cli</module>

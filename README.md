@@ -1,4 +1,4 @@
-# Generic MCP Client — Java Enterprise Edition
+# Generic MCP Client
 
 Configuration-driven Java 21 client for explicitly connecting to multiple independent Model Context Protocol (MCP) servers. It discovers each server's tools, resources, templates and prompts, invokes selected operations with caller-supplied arguments, and returns the server's complete result. It contains no LLM, chatbot, agent loop or vendor API connector.
 

@@ -16,7 +16,7 @@ Copy-Item -LiteralPath (Join-Path $root 'config/mcp-client.example.yaml') -Desti
 Copy-Item -LiteralPath $sbom -Destination (Join-Path $dist 'bom.json') -Force
 Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination (Join-Path $dist 'LICENSE') -Force
 @'
-Generic MCP Client Java 1.0.0
+Generic MCP Client 1.0.0
 
 Requires Java 21 or newer. No JVM is bundled.
 
